@@ -30,7 +30,7 @@
 ## 2. 確認
 
 1. `npm test`、`npm run typecheck`、`npm run lint` がすべて通る。
-2. 設計書 16.3節の手動テストを、`tests/manual/release-manual-tests.ja.md` の手順で行う。`.jpl` は、Windows では `npm run dist` で作り、ほかの PC では GitHub Actions の CI の成果物（plugin-package）を使う。環境ごとの範囲は手順書のとおり。項目ごとの結果は手順書の「記録」に、まとめは下の「記録」に書く。
+2. 設計書 16.3節の手動テストを、`tests/manual/release-manual-tests.ja.md` の手順で行う。`.jpl` は、Windows では `npm run dist` で作り、ほかの PC では GitHub Actions の CI の成果物（plugin-package）を使う。環境ごとの範囲は手順書のとおり（設定画面の文言だけの変更は、手順書の「例外」により Windows で設定画面を確かめるだけでよい）。項目ごとの結果は手順書の「記録」に、まとめは下の「記録」に書く。
 3. 外部通信なしの手動確認（設計書 16.4節の (4)）を行う。
 4. 初回の公開（v1.0.0）では、設計書 21.6節の公開前チェックリストをすべて確かめる。
 
@@ -101,3 +101,4 @@ v1.0.0 の公開のときに分かったこと（2026-11-22）:
 | 1.0.1 | 2026-11-25 | macOS 27.2.1（Apple silicon）、Joplin 3.7.24 | スモークテストと追加の確認 R101-1・R101-2 | OK | .jpl は CI の成果物（plugin-package） |
 | 1.0.1 | 2026-11-26 | GitHub、npm | 公開（3.、3.1） | OK | PR #21 をマージし、変数 `NPM_PUBLISH` を `true` にして、タグ `v1.0.1` を push した（2026-11-25 15:08 UTC、日本時間 11-26 00:08）。リリース用のワークフローの GitHub のリリースと `npm` のジョブがどちらも成功し、Trusted Publishing の登録が確定した。GitHub Releases に `.jpl`、`LICENSE`、`THIRD_PARTY_NOTICES` の英日が添付された。`npm view` で `latest` が 1.0.1 になり、紹介文が英日併記になった（反映まで数分かかった） |
 | 1.0.1 | 2026-11-26 | Joplin のプラグインの画面 | 公開後の確認（4.） | OK | Joplin 公式プラグイン一覧（joplin/plugins の `manifests.json`）が 2026-11-25 21:57 UTC に 1.0.1 になり、紹介文も英日併記になった（npm への公開から約7時間後）。オーナーが Joplin のプラグインの画面から 1.0.0 を 1.0.1 に更新できることを確かめた |
+| 1.1.0 | 2026-11-29 | Windows、Joplin（版は記録なし） | 例外の範囲（M-02 の一部、R110-1、R110-2） | OK | MINOR の版だが、変更は設定画面の説明文だけ（issue #18）。差分を精査し、プログラムの変更は `src/settings.ts` の説明文の組み立てだけ（キー・値・選択肢・描画のコードは不変）、10言語の PO は既存の訳文の変更が0件で4文の追加だけと確かめたので、オーナーの決定で macOS のフルテストと Linux のスモークテストを省いた |
