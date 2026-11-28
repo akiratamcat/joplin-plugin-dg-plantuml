@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { buildViewerConfig, KEYS, parseCustomPreamble, resolvePreset, settingItems, settingsSection, SETTINGS } from '../src/settings';
+import { buildViewerConfig, defaultText, KEYS, parseCustomPreamble, resolvePreset, settingItems, settingsSection, SETTINGS } from '../src/settings';
+import { SettingItemType } from 'api/types';
 import { CONTEXT_SEPARATOR, Translator } from '../src/i18n/gettext';
 import { DEFAULT_VIEWER_CONFIG, normalizeConfig } from '../src/contentScript/viewerConfig';
 import { THIRD_PARTY } from '../src/thirdParty';
@@ -36,6 +37,47 @@ describe('SETTINGS', () => {
 	test('the default settings give the viewer defaults (design 9, D-08)', () => {
 		const config = buildViewerConfig(defaults());
 		expect({ ...config, settingsVersion: '' }).toEqual({ ...DEFAULT_VIEWER_CONFIG, settingsVersion: '' });
+	});
+});
+
+describe('default values in the descriptions (design 9, issue #18)', () => {
+	test('every shown setting ends its description with its default value', () => {
+		for (const [key, item] of Object.entries(SETTINGS)) {
+			if (!item.public || key === KEYS.thirdParty) continue;
+			expect({ key, description: item.description }).toEqual({ key, description: expect.stringMatching(/(^| )Default: [^\n]+$/) });
+			expect(item.description?.match(/Default:/g)).toHaveLength(1);
+		}
+	});
+
+	test('the default texts', () => {
+		expect(SETTINGS[KEYS.themeMode].description).toMatch(/ Default: Auto \(follow Joplin's theme\)$/);
+		expect(SETTINGS[KEYS.lightPreset].description).toMatch(/ Default: PlantUML standard \(light colours, default\)$/);
+		expect(SETTINGS[KEYS.darkPreset].description).toMatch(/ Default: PlantUML dark \(dark colours, default\)$/);
+		expect(SETTINGS[KEYS.transparentBackground].description).toBe('Default: on');
+		expect(SETTINGS[KEYS.minFontSizePx].description).toMatch(/ 0: no limit\. Default: 11$/);
+		expect(SETTINGS[KEYS.lightCustomPreamble].description).toMatch(/ Default: empty$/);
+		expect(SETTINGS[KEYS.fontFamily].description).toMatch(/ Default: empty$/);
+		expect(SETTINGS[KEYS.renderTimeoutMs].description).toBe('Default: 10000');
+		expect(SETTINGS[KEYS.maxSourceLength].description).toBe('Default: 100000');
+		expect(SETTINGS[KEYS.cacheSize].description).toBe('Default: 100');
+		expect(defaultText({ value: false, type: SettingItemType.Bool, public: true, label: 'x' })).toBe('Default: off');
+	});
+
+	test('the list of bundled software gets no default text', () => {
+		expect(SETTINGS[KEYS.thirdParty].description).not.toMatch(/Default:/);
+	});
+
+	test('the default texts are translated', () => {
+		const t = new Translator('ja', {
+			'Default: {value}': ['初期値: {value}'],
+			'Default: on': ['初期値: オン'],
+			'Auto (follow Joplin\'s theme)': ['自動（Joplin のテーマに合わせる）'],
+		});
+		const items = settingItems(t);
+		expect(items[KEYS.themeMode].description).toMatch(/ 初期値: 自動（Joplin のテーマに合わせる）$/);
+		expect(items[KEYS.showToolbar].description).toMatch(/ 初期値: オン$/);
+		expect(items[KEYS.cacheSize].description).toBe('初期値: 100');
+		expect(items[KEYS.fontFamily].description).toMatch(/ Default: empty$/); // untranslated: English
 	});
 });
 

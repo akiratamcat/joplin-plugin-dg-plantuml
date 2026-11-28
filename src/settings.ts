@@ -72,8 +72,48 @@ export const DARK_PRESETS = darkPresets();
 
 const d = DEFAULT_VIEWER_CONFIG;
 
+/** "Default: ..." for a setting, made from its own value (and option names for a list). Design 9 (issue #18). */
+export function defaultText(item: SettingItem, t: Translator = ENGLISH): string {
+	const value = item.value as unknown;
+	if (item.isEnum && item.options) {
+		// TRANSLATORS: Added at the end of the description of a setting; {value} is the default value, or the name of the default option of a list.
+		return t._('Default: {value}', { value: String(item.options[String(value)] ?? value) });
+	}
+	if (item.type === SettingItemType.Bool) {
+		return value
+			// TRANSLATORS: Added at the end of the description of a setting with a check box that is ticked by default.
+			? t._('Default: on')
+			// TRANSLATORS: Added at the end of the description of a setting with a check box that is not ticked by default.
+			: t._('Default: off');
+	}
+	if (value === '' || value === null || value === undefined) {
+		// TRANSLATORS: Added at the end of the description of a text setting that is empty by default.
+		return t._('Default: empty');
+	}
+	return t._('Default: {value}', { value: String(value) });
+}
+
+/**
+ * Adds the default value at the end of the description of every shown
+ * setting, so that a value changed by mistake can be restored from the screen
+ * (issue #18). Hidden settings and the list of bundled software (not a real
+ * setting: its value is not used) are left alone.
+ */
+function withDefaults(items: Record<string, SettingItem>, t: Translator): Record<string, SettingItem> {
+	for (const [key, item] of Object.entries(items)) {
+		if (!item.public || key === KEYS.thirdParty) continue;
+		const text = defaultText(item, t);
+		item.description = item.description ? `${item.description} ${text}` : text;
+	}
+	return items;
+}
+
 /** The settings of design 9, in the language of t. */
 export function settingItems(t: Translator = ENGLISH): Record<string, SettingItem> {
+	return withDefaults(allSettingItems(t), t);
+}
+
+function allSettingItems(t: Translator): Record<string, SettingItem> {
 	return {
 		[KEYS.themeMode]: {
 			section: SECTION,

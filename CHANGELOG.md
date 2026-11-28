@@ -11,6 +11,12 @@ are always listed. The Japanese version (`CHANGELOG.ja.md`) has the same content
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
+### Added
+
+- The settings screen shows the default value of each setting at the end of its description (for example "Default: 10000" or "Default: Auto (follow Joplin's theme)"), so that a value changed by mistake can be set back (issue #18). The text is made from the setting's own default value and is translated into the 10 languages.
+
 ## [1.0.1] - 2026-11-26
 
 ### Changed

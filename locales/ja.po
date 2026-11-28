@@ -120,63 +120,75 @@ msgstr "PlantUML のソースをコピー"
 msgid "Choose a folder to save the diagram in"
 msgstr "図を保存するフォルダーを選んでください"
 
-#: src/settings.ts:101
+#: src/settings.ts:125
+msgid "Auto (follow Joplin's theme)"
+msgstr "自動（Joplin のテーマに合わせる）"
+
+#: src/settings.ts:131
+msgid "PlantUML diagram theme"
+msgstr "PlantUML の図のテーマ"
+
+#: src/settings.ts:132
+msgid "When set to \"Auto\", the light or dark style is chosen automatically from the background of the note viewer."
+msgstr "「自動」と設定すると、ノートのビューアーの背景から、明るいスタイルか暗いスタイルかを自動的に設定します。"
+
+#: src/settings.ts:141
 msgid "Style for the light theme"
 msgstr "明るいテーマのときのスタイル"
 
-#: src/settings.ts:102
+#: src/settings.ts:142
 msgid "Used on a light note viewer. Dark colours on a light page are hard to read."
 msgstr "ノートのビューアーが明るいときに使います。明るいページで暗い配色を選ぶと読みにくくなります。"
 
-#: src/settings.ts:111
+#: src/settings.ts:151
 msgid "Style for the dark theme"
 msgstr "暗いテーマのときのスタイル"
 
-#: src/settings.ts:112
+#: src/settings.ts:152
 msgid "Used on a dark note viewer. Light colours on a dark page are hard to read."
 msgstr "ノートのビューアーが暗いときに使います。暗いページで明るい配色を選ぶと読みにくくなります。"
 
-#: src/settings.ts:119
+#: src/settings.ts:159
 msgid "Transparent diagram background"
 msgstr "図の背景を透明にする"
 
-#: src/settings.ts:126
+#: src/settings.ts:166
 msgid "Show the diagram toolbar"
 msgstr "図のツールバーを表示する"
 
-#: src/settings.ts:127
+#: src/settings.ts:167
 msgid "Buttons to copy or save a diagram, shown when the mouse is over it or after a tap on it."
 msgstr "図をコピーまたは保存するボタン。図にマウスを乗せたとき、または図をタップしたときに表示します。"
 
-#: src/settings.ts:134
+#: src/settings.ts:174
 msgid "Match the font size of the note"
 msgstr "図の文字サイズをノートの文字に合わせる"
 
-#: src/settings.ts:135
+#: src/settings.ts:175
 msgid "Uses the font size of the note text as the base font size of diagrams."
 msgstr "ノートの本文の文字サイズを、図の基本の文字サイズにします。"
 
-#: src/settings.ts:145
+#: src/settings.ts:185
 msgid "Minimum font size when scaled down (px)"
 msgstr "縮小表示するときの最小の文字サイズ（px）"
 
-#: src/settings.ts:146
+#: src/settings.ts:186
 msgid "Wide diagrams are not scaled down below this font size; they scroll sideways instead. 0: no limit."
 msgstr "横に長い図は、文字がこのサイズより小さくなるところまでは縮小せず、代わりに横スクロールにします。0 は制限なし。"
 
-#: src/settings.ts:153
+#: src/settings.ts:193
 msgid "Highlight PlantUML in the Markdown editor"
 msgstr "Markdown エディターで PlantUML を色分けする"
 
-#: src/settings.ts:154
+#: src/settings.ts:194
 msgid "Colours the PlantUML code in the Markdown editor. A change applies when the note is opened again."
 msgstr "Markdown エディターで PlantUML のコードを色分けします。変更は、ノートを開き直したときに反映されます。"
 
-#: src/settings.ts:162
+#: src/settings.ts:202
 msgid "Custom preamble for the light theme"
 msgstr "明るいテーマのときのカスタムのプリアンブル"
 
-#: src/settings.ts:164
+#: src/settings.ts:204
 #. "@startuml" and "\n" are written as they are. "\n" is a backslash followed by the letter n.
 msgid ""
 "Used when the light style is \"Custom\". PlantUML lines added after @startuml. Write \\n"
@@ -185,11 +197,11 @@ msgstr ""
 "明るいテーマのスタイルが「カスタム（下のプリアンブル）」のときに使います。@startuml の後に加える PlantUML の行です。行と行の間には \\n"
 " と書きます。"
 
-#: src/settings.ts:172
+#: src/settings.ts:212
 msgid "Custom preamble for the dark theme"
 msgstr "暗いテーマのときのカスタムのプリアンブル"
 
-#: src/settings.ts:174
+#: src/settings.ts:214
 #. "@startuml" and "\n" are written as they are. "\n" is a backslash followed by the letter n.
 msgid ""
 "Used when the dark style is \"Custom\". PlantUML lines added after @startuml. Write \\n"
@@ -198,44 +210,44 @@ msgstr ""
 "暗いテーマのスタイルが「カスタム（下のプリアンブル）」のときに使います。@startuml の後に加える PlantUML の行です。行と行の間には \\n"
 " と書きます。"
 
-#: src/settings.ts:182
+#: src/settings.ts:222
 msgid "Font used in diagrams"
 msgstr "図で使用するフォント"
 
-#: src/settings.ts:183
+#: src/settings.ts:223
 msgid "Name of the font used in diagrams. Empty: the default font."
 msgstr "図で使用するフォントの名前。空のときは既定のフォントになります。"
 
-#: src/settings.ts:191
+#: src/settings.ts:231
 msgid "Other language names"
 msgstr "ほかの言語名"
 
-#: src/settings.ts:193
+#: src/settings.ts:233
 #. The info string is the text right after the opening fence of a code block, as in ```plantuml. "plantuml" and "puml" are language names and are not translated.
 msgid "Info strings (language names) of code fences that are drawn as PlantUML diagrams. Separate several language names with commas. \"plantuml\" and \"puml\" always work."
 msgstr "PlantUML の図として描くコードフェンスの情報文字列（言語名）。カンマ区切りで複数の言語名を指定可能。\"plantuml\" と \"puml\" は常に使えます。"
 
-#: src/settings.ts:204
+#: src/settings.ts:244
 msgid "Time limit per diagram (ms)"
 msgstr "1つの図の描画時間の上限（ms）"
 
-#: src/settings.ts:215
+#: src/settings.ts:255
 msgid "Maximum source length (characters)"
 msgstr "ソースの最大文字数"
 
-#: src/settings.ts:226
+#: src/settings.ts:266
 msgid "Number of diagrams held in the cache"
 msgstr "キャッシュに保持する図の数"
 
-#: src/settings.ts:239
+#: src/settings.ts:279
 msgid "Bundled third-party software"
 msgstr "同梱している外部のソフトウェア"
 
-#: src/settings.ts:240
+#: src/settings.ts:280
 msgid "Open the list to see the name, version, license and website of each component. Choosing an item changes nothing. The full license texts are in THIRD_PARTY_NOTICES.md in the plugin package."
 msgstr "一覧を開くと、それぞれの名称、バージョン、ライセンス、公式サイトが表示されます。項目を選んでも動作は変わりません。ライセンスの全文は、プラグインのパッケージ内の THIRD_PARTY_NOTICES.md にあります。"
 
-#: src/settings.ts:253
+#: src/settings.ts:293
 msgid "A plugin that renders PlantUML. The PlantUML rendering engine is built in, and the plugin makes no network connections to the outside."
 msgstr "PlantUML を描画するプラグイン。PlantUML の描画エンジンは内蔵しており、外部とのネットワーク通信は行いません。"
 
@@ -269,25 +281,34 @@ msgstr "PlantUML ダーク（暗い配色、既定）"
 msgid "PlantUML standard (light colours)"
 msgstr "PlantUML 標準（明るい配色）"
 
+#: src/settings.ts:80
+#: src/settings.ts:93
+#. Added at the end of the description of a setting; {value} is the default value, or the name of the default option of a list.
+msgid "Default: {value}"
+msgstr "初期値: {value}"
+
 #: src/settings.ts:85
-msgid "Auto (follow Joplin's theme)"
-msgstr "自動（Joplin のテーマに合わせる）"
-
-#: src/settings.ts:91
-msgid "PlantUML diagram theme"
-msgstr "PlantUML の図のテーマ"
-
-#: src/settings.ts:92
-msgid "When set to \"Auto\", the light or dark style is chosen automatically from the background of the note viewer."
-msgstr "「自動」と設定すると、ノートのビューアーの背景から、明るいスタイルか暗いスタイルかを自動的に設定します。"
+#. Added at the end of the description of a setting with a check box that is ticked by default.
+msgid "Default: on"
+msgstr "初期値: オン"
 
 #: src/settings.ts:87
+#. Added at the end of the description of a setting with a check box that is not ticked by default.
+msgid "Default: off"
+msgstr "初期値: オフ"
+
+#: src/settings.ts:91
+#. Added at the end of the description of a text setting that is empty by default.
+msgid "Default: empty"
+msgstr "初期値: 空"
+
+#: src/settings.ts:127
 #. A value of the setting "Diagram theme".
 msgctxt "Diagram theme"
 msgid "Light"
 msgstr "明るい"
 
-#: src/settings.ts:89
+#: src/settings.ts:129
 #. A value of the setting "Diagram theme".
 msgctxt "Diagram theme"
 msgid "Dark"
