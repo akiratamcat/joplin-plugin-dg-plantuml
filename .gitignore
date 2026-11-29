@@ -23,5 +23,7 @@ desktop.ini
 *.code-workspace
 .claude/settings.local.json
 # Test output
+# Evidence of manual tests (exported PDF and HTML) stays on the owner's PC.
+tests/manual/evidence/
 test-results/
 playwright-report/

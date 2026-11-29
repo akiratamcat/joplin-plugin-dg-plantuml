@@ -28,6 +28,7 @@ export const KEYS = {
 	maxSourceLength: 'plantuml.maxSourceLength',
 	cacheSize: 'plantuml.cacheSize',
 	thirdParty: 'plantuml.thirdParty',
+	locale: 'plantuml.locale',
 } as const;
 
 function builtinOptions(t: Translator, names: string[]): Record<string, string> {
@@ -264,6 +265,16 @@ function allSettingItems(t: Translator): Record<string, SettingItem> {
 			maximum: 10000,
 			step: 1,
 			label: t._('Number of diagrams held in the cache'),
+		},
+		// Hidden copy of Joplin's display language, for the messages in PDF and
+		// HTML exports: the Markdown-it content script can read only the plugin's
+		// own settings (issue #16). Not shown, so not translated.
+		[KEYS.locale]: {
+			section: SECTION,
+			public: false,
+			type: SettingItemType.String,
+			value: 'en',
+			label: 'Joplin display language (copy)',
 		},
 		// Last, so that it is at the bottom of the screen (above the advanced
 		// settings). Joplin has no text-only setting, so the list of bundled

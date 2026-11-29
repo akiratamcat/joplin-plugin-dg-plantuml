@@ -118,6 +118,8 @@ export interface RenderOptions {
 	resizeTo?: number;
 	/** Interactions with the page after rendering (clicks...), before the results are collected. */
 	afterRender?: (page: Page) => Promise<void>;
+	/** HTML of the note made elsewhere (an export, issue #16), used instead of rendering `markdown`. */
+	bodyHtml?: string;
 }
 
 /** Renders a note in a page. */
@@ -129,7 +131,7 @@ export async function renderNote(browser: Browser, markdown: string, options: Re
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="plantuml.css">
 <style>body { background: ${colors.bg}; color: ${colors.fg};${options.bodyFontSize ? ` font-size: ${options.bodyFontSize};` : ''} }</style>
-</head><body>${renderMarkdown(markdown)}
+</head><body>${options.bodyHtml !== undefined ? options.bodyHtml : renderMarkdown(markdown)}
 <script src="viewer.js"></script></body></html>`;
 	const context = await openContext(browser, html, run, options.width || 900);
 	try {

@@ -15,7 +15,7 @@ describe('SETTINGS', () => {
 		expect(Object.keys(SETTINGS).sort()).toEqual(Object.values(KEYS).sort());
 		for (const item of Object.values(SETTINGS)) {
 			expect(item.section).toBe('dgPlantuml');
-			expect(item.public).toBe(true);
+			expect(item.public).toBe(item !== SETTINGS[KEYS.locale]);
 			expect(item.label.length).toBeGreaterThan(0);
 		}
 	});
