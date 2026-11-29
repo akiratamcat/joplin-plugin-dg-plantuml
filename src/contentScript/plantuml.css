@@ -28,6 +28,12 @@
 	max-width: none;
 }
 
+/* PDF and HTML export (issue #16): the diagram fits the page width. */
+.joplin-plantuml[data-plantuml-static] > .joplin-plantuml-output svg {
+	max-width: 100%;
+	height: auto;
+}
+
 /*
  * Backdrop when the diagram and the page differ in lightness (theme=dark on a
  * light page, theme=light or none on a dark page). The engine draws no

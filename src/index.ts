@@ -27,6 +27,8 @@ joplin.plugins.register({
 
 		await joplin.settings.registerSection(SECTION, settingsSection(t));
 		await joplin.settings.registerSettings(settingItems(t));
+		// Copy of the display language for PDF and HTML exports (issue #16).
+		if (await joplin.settings.value(KEYS.locale) !== locale) await joplin.settings.setValue(KEYS.locale, locale);
 
 		// Renders PlantUML fences in the note viewer (design 5.1, 7.1).
 		await joplin.contentScripts.register(

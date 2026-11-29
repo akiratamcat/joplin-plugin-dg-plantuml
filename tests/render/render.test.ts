@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Rendering tests (design 16.1) and the network check in a browser (16.4 (2)).
 // Needs the built plugin: run with `npm run test:render` (builds first).
+import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { Browser } from 'playwright-core';
@@ -399,6 +400,40 @@ describe('CSS that loads an external file, in every string the user writes (desi
 		const run = await renderNote(browser, fs.readFileSync(path.join(__dirname, '..', 'manual', 'release-1.0.1-note.md'), 'utf8'));
 		expectNoNetwork(run);
 		expect(run.blocks.map((b) => b.state)).toEqual(['done', 'done', 'done', 'done', 'done', 'error', 'done']);
+	});
+});
+
+describe('PDF and HTML export (issue #16)', () => {
+	/** The note rendered as for an export, in a child process with the real engine. */
+	function exportHtml(notePath: string): string {
+		return execFileSync(process.execPath, ['--no-experimental-require-module', path.join(__dirname, '..', 'helpers', 'exportInNode.cjs'), notePath], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+	}
+
+	test('the export note: diagrams and the error box in the HTML; the viewer leaves them alone; no request', async () => {
+		const html = exportHtml(path.join(__dirname, '..', 'manual', 'export-note.md'));
+		// Blocks 1-8 are PlantUML: 7 diagrams and one syntax error (4).
+		const blocks = html.split('data-plantuml-static="1"').slice(1);
+		expect(blocks).toHaveLength(8);
+		expect(blocks.map((b) => (/<svg/.test(b) ? 'svg' : 'error'))).toEqual(['svg', 'svg', 'svg', 'error', 'svg', 'svg', 'svg', 'svg']);
+		expect(blocks[3]).toContain('Line 2: Syntax Error?');
+		expect(html).toContain('<code class="language-json">');
+		// Shown with the viewer script, as in an exported HTML file.
+		const run = await renderNote(browser, '', { bodyHtml: html });
+		expectNoNetwork(run);
+		expect(run.blocks.map((b) => b.state)).toEqual(['done', 'done', 'done', 'done', 'done', 'done', 'done', 'done']);
+		expect(run.blocks.map((b) => b.svg)).toEqual([true, true, true, false, true, true, true, true]);
+		expect(run.blocks[0].texts).toContain('ノートを開く');
+		// The viewer did not touch them: no toolbar, no scaling.
+		expect(run.blocks.every((b) => b.scale === null && !/joplin-plantuml-tools/.test(b.classes))).toBe(true);
+		// The engine files were not loaded by the page.
+		expect(run.served.filter((s) => s.startsWith('/engine/'))).toEqual([]);
+	});
+
+	test('CSS that loads external files in the export path makes no request either', async () => {
+		const html = exportHtml(path.join(__dirname, '..', 'manual', 'release-1.0.1-note.md'));
+		const run = await renderNote(browser, '', { bodyHtml: html });
+		expectNoNetwork(run);
+		expect(html).not.toMatch(/(style|fill|stroke|cursor|mask|filter)="[^"]*(example\.com|image-set)/);
 	});
 });
 

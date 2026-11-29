@@ -5,12 +5,16 @@
 // pre.joplin-source), so that the Rich Text editor shows and edits the
 // source with Joplin's standard dialog without losing it.
 import { isPlantUmlLanguage, parseAliases, parseInfo } from '../shared/fence';
+import { escapeHtml } from './htmlEscape';
+import { ExportOptions, isExporting, renderExportBlock } from './exportBlock';
+import { defaultFileLoader, SyncEngine } from './exportRender';
+
+export { escapeHtml };
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- markdown-it is untyped here */
 
-export function escapeHtml(s: string): string {
-	return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+/** Engine for exports, loaded on the first exported block (issue #16). */
+let exportEngine: SyncEngine | null = null;
 
 interface FenceToken {
 	info: string;
@@ -67,6 +71,12 @@ export default function(_context: unknown) {
 				// Read on every block: the setting can change while Joplin runs.
 				if (!isPlantUmlLanguage(parseInfo(token.info || '').language, aliasesFrom(pluginOptions))) {
 					return defaultRender(tokens, idx, options, env, self);
+				}
+				// PDF and HTML export: the viewer script cannot draw there, so the
+				// diagram is rendered here (needs a window: Joplin's renderer process).
+				if (isExporting(pluginOptions) && typeof window !== 'undefined') {
+					if (!exportEngine) exportEngine = new SyncEngine(defaultFileLoader(), window);
+					return renderExportBlock(token, pluginOptions as ExportOptions, exportEngine, window);
 				}
 				return renderBlock(token);
 			};

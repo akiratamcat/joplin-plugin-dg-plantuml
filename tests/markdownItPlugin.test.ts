@@ -76,6 +76,12 @@ describe('markdownItPlugin', () => {
 		expect(md.render('```plantuml\nA\n```\n')).toMatch(/joplin-plantuml/);
 	});
 
+	test('an export without a window (not the renderer process of Joplin) keeps the placeholder', () => {
+		const md = new MarkdownIt();
+		contentScript(null).plugin(md, { plainResourceRendering: false } as never);
+		expect(md.render('```plantuml\nA -> B\n```\n')).toMatch(/^<div class="joplin-editable joplin-plantuml">/);
+	});
+
 	test('assets', () => {
 		expect(contentScript(null).assets()).toEqual([{ name: 'plantuml.css' }, { name: 'viewer.js' }]);
 	});

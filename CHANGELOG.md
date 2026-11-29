@@ -11,6 +11,16 @@ are always listed. The Japanese version (`CHANGELOG.ja.md`) has the same content
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-29
+
+### Added
+
+- Diagrams appear in PDF and HTML exports (issue #16). When Joplin exports a note, the diagrams are rendered with the bundled engine while the note is converted, with the same settings as in the note viewer (the light style unless the diagram theme is set to Dark). Error messages in exports follow Joplin's display language.
+
+### Known limitations
+
+- Printing (File → Print) still shows the PlantUML source instead of the diagrams: Joplin does not run plugins when it prints. Export the note to PDF and print the PDF instead.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added

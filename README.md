@@ -31,6 +31,7 @@ This statement covers what the plugin itself does. Joplin's own features, such a
 - A toolbar on each diagram to copy it (SVG or PNG), save it as a file, or copy its source.
 - Links in diagrams open Joplin notes or web pages.
 - Syntax highlighting of PlantUML in the Markdown editor.
+- Diagrams also appear in PDF and HTML exports.
 
 ## Installation
 
@@ -80,6 +81,7 @@ Other Markdown tools ignore these options, so the notes stay portable.
 - **Size**: diagrams larger than 8192 pixels in width or height are shown as an error by the engine.
 - **One diagram per block**: only the first diagram of a block is shown.
 - **Rich Text editor**: when you edit the source in Joplin's edit dialog and press OK, Joplin rewrites the fence with three backticks. A block whose source contains ```` ``` ```` can then break. This is how Joplin handles all code blocks, including Mermaid.
+- **Printing**: File → Print shows the PlantUML source instead of the diagrams, because Joplin does not run plugins when it prints. Export the note to PDF and print the PDF instead.
 - **Mobile**: desktop only for now.
 
 ## Reporting problems
@@ -148,6 +150,7 @@ Issues page.
 - 図ごとのツールバーで、図のコピー（SVG・PNG）、ファイルへの保存、ソースのコピーができます。
 - 図の中のリンクから、Joplin のノートやウェブページを開けます。
 - Markdown エディターで、PlantUML のコードを色分けして表示します。
+- PDF と HTML のエクスポートにも図が出ます。
 
 ### インストール
 
@@ -197,6 +200,7 @@ Alice -> Bob
 - **大きさ**：幅か高さが 8192 ピクセルを超える図は、エンジンがエラーとして表示します。
 - **1ブロックに1つの図**：ブロックの中の最初の図だけを表示します。
 - **リッチテキストエディタ**：Joplin の編集画面でソースを編集して OK を押すと、Joplin がフェンスを3文字のバッククォートに書き直します。ソースに ```` ``` ```` を含むブロックは、壊れることがあります。Mermaid を含め、Joplin のすべてのコードブロックで同じです。
+- **印刷**：ファイル → 印刷 では、図の代わりに PlantUML のソースが出ます。Joplin が印刷のときにプラグインを動かさないためです。PDF にエクスポートしてから、その PDF を印刷してください。
 - **モバイル**：今のところデスクトップ版だけに対応しています。
 
 ### 問題の報告

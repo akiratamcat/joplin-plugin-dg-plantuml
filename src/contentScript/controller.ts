@@ -12,7 +12,8 @@ import { buildToolbar, DiagramActions, TOOLBAR_CLASS } from './toolbar';
 import { tokenizeLines } from '../shared/tokenizer';
 import { parseInfo } from '../shared/fence';
 
-export const BLOCK_SELECTOR = '.joplin-plantuml';
+// Blocks rendered for an export (exportBlock.ts) are left alone.
+export const BLOCK_SELECTOR = '.joplin-plantuml:not([data-plantuml-static])';
 const OUTPUT_SELECTOR = '.joplin-plantuml-output';
 // The state is kept on the output element, not on the block: after the Rich
 // Text editor's edit dialog, Joplin keeps the block element and replaces only
